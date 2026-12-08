@@ -1,8 +1,8 @@
 ---
-title: KAPLAY v4000 Alpha 28 
+title: KAPLAY v4000 Alpha 28
 author: lajbel
 date: 12/08/2026
-description: Alpha 28 includes new features like Singleton Tags, improvements to mouse related functions, new event handlers, new examples and a lot more! 
+description: Alpha 28 includes new features like Singleton Tags, improvements to mouse related functions, new event handlers, new examples and a lot more!
 image: banners/gacha-6.png
 imageFocus: ["center", "40%"]
 crewBadge:
@@ -12,7 +12,7 @@ crewBadge:
     borderColor: lightpink
 ---
 
-# KAPLAY v4000 Alpha 28 
+# KAPLAY v4000 Alpha 28
 
 > lajbel, 12/08/2026, consumed by gacha
 
@@ -20,13 +20,13 @@ Hey! lajbel here. I hope you're doing OK.
 
 Our goal with these blog posts is to keep you up to date on the updates we release for KAPLAY.js. The last time we saw each other was in May, now is November. It’s incredible how time flies, isn’t it?!
 
-This alpha is probably the last alpha we're releasing. The next version will be the beta, and sooner than you might think, the **next stable version** of KAPLAY will be released, featuring [**All these updates**](https://v4000.kaplayjs.com/next/) along with other improvements we haven't yet released. 
+This alpha is probably the last alpha we're releasing. The next version will be the beta, and sooner than you might think, the **next stable version** of KAPLAY will be released, featuring [**All these updates**](https://v4000.kaplayjs.com/next/) along with other improvements we haven't yet released.
 
 Now, let's see how to install the new and last alpha:
 
 ```sh
 npm i kaplay@next
-# If you want to install this specific version. 
+# If you want to install this specific version.
 # npm i kaplay@4000.0.0-alpha.28
 ```
 
@@ -88,6 +88,7 @@ this version after a long time without releases. I have a lot to say, but let’
 - Added `onPause()`, `onUnpause()`, `onHide()`, and `onShow()` events for listening to the state of the `paused` and `hidden` properties on game objects (#1041) - @dragoncoder047
 - Added `KAPLAYOpt.lockResolution` to lock the canvas buffer resolution to the defined size and scale when resized by the `letterbox` option (#1106) - @imaginarny
 - Added `KAPLAYOpt.debugButtons` to rebind the buttons used for debug actions, with `Debug.setButton()` to modify them at runtime as well (#1136) - @amyspark-ng
+- Added `KAPLAYOpt.defaultCursor` including its API functions `setDefaultCursor()` and `getDefaultCursor()` (#1216) - @imaginarny
 - Added `KAPLAYOpt.inspectTextChars` to draw bounding boxes of each character in the `text()` component when debug inspect enabled (#1064) - @dragoncoder047, @imaginarny
 - Added `TextComp.pointToChar()` and `TextComp.pointToCharIndex()` to have the ability to check which character a point is hovering over in the `text()` component (#1064) - @dragoncoder047, @imaginarny
 - Added zero-width space word-break opportunities for wrapped text (#902) - @snowyukitty
