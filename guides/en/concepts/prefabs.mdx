@@ -48,7 +48,7 @@ serialize() {
 Additionally, a factory function needs to be registered in order to support deserialization.
 
 ```ts
-registerFactory("pos", data => {
+registerPrefabFactory("pos", data => {
     return pos(data.pos);
 });
 ```
