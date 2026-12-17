@@ -103,12 +103,56 @@ const enemy2 = addPrefab("enemy", [pos(400, 200)]); // (400, 200)
 Prefabs can also load serialized objects and a lot more! Check the
 [Prefab guide](/docs/guides/prefabs) for more information.
 
+## Removed: `KAPLAYOpt.debugKey` (replaced)
+
+`KAPLAYOpt.debugKey` was replaced with improved `KAPLAYOpt.debugButtons`.
+
+You can now rebind some or all debug buttons besides the default inspect
+<kbd>F1</kbd>, like for example pause <kbd>F8</kbd>.
+
+```js
+kaplay({
+    debugButtons: {
+        "inspect":   { keyboard: "f1" },
+        "pause":     { keyboard: "f8" },
+    },
+});
+```
+
+More in `KAPLAYOpt.debugButtons` API docs.
+
 ## Removed: `loadPedit()`
 
 Dropped support for now legacy assets created in pedit editor that no longer
 exists. There is no replacement for it. Use regular images instead.
 
+## Removed: Global `&onClick()` (replaced)
+
+Simple `onClick(() => {})` was removed, use `onMousePress()` instead:
+
+```js
+// Before
+onClick(() => debug.log("mouse clicked"));
+// After
+onMousePress(() => debug.log("mouse pressed"));
+```
+
+`onClick()` version with tags still exists, as it's related to objects:
+```js
+onClick("bean", (bean) => bean.destroy()); // oh no
+```
+
+Don't mistake it with `AreaComp.onClick`, that is intact as well.
+
 ---
+
+## Changed: Frames option format in `&loadSprite()` and `&loadSpriteAtlas()`
+
+`LoadSpriteOpt.frames` x, y, w, and h are now in pixels.
+
+Used when there are multiple sprites in a sheet which are not aligned uniformly
+in a grid to be sliced automatically. Previously, you had to do the quad
+calculations for frames coords yourself. Now it's natural and more intuitive.
 
 ## Changed: Component IDs are no longer tags
 
@@ -208,6 +252,88 @@ kaplay({
 });
 ```
 
+## Changed: Tab related global events were renamed
+
+- `onShow()` `→` `onTabShow()`
+- `onHide()` `→` `onTabHide()`
+
+The former ones still exist, but they are now used to handle changes in the
+`GameObjRaw.hidden` property.
+
+Originally, they were tracking the tab visibility, so they reflect it in their
+names now and simple naming is more aligned with the object and component APIs.
+
+## Changed: Global `&onDraw()` event order
+
+The global `onDraw()` handler's no-tag form now always draws before all game
+objects are drawn, **regardless of whether it was attached after game
+objects were added**.
+
+To revert this change and draw in (code) order you expect, you can attach it to
+a "dummy" object and create it in a place you need:
+
+```js
+// Before
+onDraw(() => {}); // drawn before everything
+
+// After
+const drawing = add(["drawing"]);
+drawing.onDraw(() => {});  // drawn where object is
+```
+
+<Info crew="burpman" title="Fun Fact">
+    This is basically how `onDraw()` worked previously, but you couldn't
+    control it.
+</Info>
+
+## Changed: Sprite data format
+
+`SpriteData.tex` doesn't exist anymore, and `SpriteData.frames` is now a list of
+`Frame`s instead of a list of `Quad`s.
+
+A `Frame` contains `tex` and `q` (quad) properties that contain that data.
+
+Example of what you could have used it like before and how to update it:
+
+```js
+// Before
+getSprite("star").data.tex; // texture
+getSprite("star").data.frames[0]; // quad
+
+// After
+getSprite("star").data.frames[0].tex; // texture
+getSprite("star").data.frames[0].q; // quad
+```
+
+<Info crew="been" title="Change Reason">
+    It allowed individual frames to be on different GPU textures.
+</Info>
+
+## Changed: Area is no longer eligible for collisions automatically
+
+Areas without `BodyComp` or `AreaCompOpt.isSensor` are no longer eligible for
+collisions.
+
+If your object has `body()`, you don't have to do anything. Otherwise, add new option
+`{ isSensor: true }` to your `area()` that enables them.
+
+```js
+const obj = add([area({ isSensor: true })]);
+```
+
+Or, if your object is meant to be affected by gravity (or static but solid),
+adding `body()` component along `area()` enables collisions as well.
+
+```js
+const obj = add([area(), body()]);
+```
+
+<Info crew="been" title="Change Reason">
+    There are more functions that `area()` offers that does not require
+    collisions, like `AreaComp.onClick()` for buttons or simple hover events.
+    **Bonus, better performance**.
+</Info>
+
 ## Changed: Health component API
 
 `health()` component API was streamlined to use getter/setter property instead
@@ -233,6 +359,12 @@ Previously, `obj.hp` was only a getter property.
 
 The other methods like events `obj.onHeal()`, `obj.onHurt()`, etc. remain
 unchanged. Read more in `HealthComp` API docs.
+
+## Changed: The texture uv coordinates
+
+The texture uv coordinates for primitives (solid or gradient-filled
+circles, rectangles, lines, and polygons) have now been changed to `(1, 1)`
+instead of `(0, 0)`, so shaders written for primitives will need to be updated.
 
 ## Changed: Shaders alpha channel behavior
 
@@ -266,12 +398,4 @@ consistent transparency.
     github:kaplayjs/kaplay`
 </Info>
 
-### Renamed: Global events (WIP)
-
-<span class="head-badge">Not implemented yet</span>
-
-`onShow()` `→` `onTabShow()`
-
-`onHide()` `→` `onTabHide()`
-
-`onResize()` `→` `onTabResize()`
+No specific upcoming changes to communicate upfront at this time.

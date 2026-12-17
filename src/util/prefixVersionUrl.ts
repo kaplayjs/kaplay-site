@@ -11,7 +11,7 @@ export const prefixVersionUrl: (
 
     const link = new URL(
         (!isCurVersion ? `https://${subdomain}kaplayjs.com/` : "/")
-            + url.replace(/^\/|\/$/g, "") + "/",
+            + url.replace(/^\/|\/$/g, "") + (!url.includes("#") ? "/" : ""),
         isCurVersion ? import.meta.env.SITE : undefined,
     );
     if (link.pathname.startsWith("/docs")) {

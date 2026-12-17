@@ -1,7 +1,7 @@
 {
     "name": "kaplay-site",
     "type": "module",
-    "version": "1.5.12",
+    "version": "1.5.13",
     "scripts": {
         "install": "cd kaplay && npm i && cd .. && npm run generate:all",
         "dev": "astro dev",
