@@ -1,6 +1,6 @@
 ---
 title: "State of KAPLAY #4"
-author: "{writer.userName}"
+author: "Elaine"
 date: 2/16/2025
 description:
     Explore the latest advancements in KAPLAY.js this 2025
@@ -16,7 +16,7 @@ crewBadge:
 
 # State of KAPLAY #4
 
-> {writer.userName}, 16th of February, 2025, from Bean's racing car
+> Elaine, 16th of February, 2025, from Bean's racing car
 
 Hey everyone!
 
