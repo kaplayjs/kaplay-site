@@ -9,6 +9,7 @@ import "@shikijs/twoslash/style-rich.css";
 import "../styles/print.css";
 import redirectScript from "@/util/redirectToPreferredVersion";
 import VersionNotice from "@/components/Util/VersionNotice.astro";
+import Lightbox from "@/components/Util/Lightbox.astro";
 
 type Props = {
     meta?: MetaTagData;
@@ -41,6 +42,8 @@ const { sidebarMode, meta, headings, noAd, pageAlign, version } = Astro.props;
     </Sidebar>
 
     <SearchDialog />
+
+    <Lightbox />
 
     <script>
         const toggleSmoothScroll = (enable: boolean) => document.documentElement.classList.toggle("scroll-smooth", enable);

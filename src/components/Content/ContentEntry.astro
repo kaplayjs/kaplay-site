@@ -1,0 +1,32 @@
+---
+type Props = {
+    url: string;
+    title: string;
+    image: string;
+    description: string;
+};
+
+const { url, title, image, description } = Astro.props;
+---
+
+<article class="flex flex-col rounded-box bg-base-200 sm:flex-row not-prose my-4">
+    <figure class="relative aspect-video flex-none rounded-box sm:w-[260px] md:w-[200px] lg:w-[260px] overflow-hidden">
+        <a href={url}>
+            <img
+                src={image}
+                alt={title + " featured image"}
+                class="absolute inset-0 h-full w-full rounded-box object-cover bg-base-300 text-base-300 hover:scale-105 transition-all"
+            />
+        </a>
+    </figure>
+    <div class="flex-auto p-6">
+        <main class="flex flex-col flex-wrap">
+            <h1 class="text-xl font-semibold">
+                <a href={url} class="hover:underline">{title}</a>
+            </h1>
+        </main>
+        <p class="mt-4">
+            {description}
+        </p>
+    </div>
+</article>

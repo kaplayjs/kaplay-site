@@ -436,11 +436,74 @@ pre button.copy {
 }
 
 .md-table-wrapper {
-    @apply overflow-auto my-8;
+    @apply overflow-y-hidden overflow-x-auto my-8;
 
     table {
         @apply my-0;
     }
+
+    table img {
+        @apply inline-block align-middle my-0;
+    }
+}
+
+/* lightbox */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 9999;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.lightbox.active {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.lightbox::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(10 12 16 / 60%);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.lightbox.active::before {
+    opacity: 1;
+}
+
+.lightbox.closing::before {
+    opacity: 0;
+}
+
+.lightbox-wrapper {
+    display: block;
+    margin: 0;
+    max-width: 95dvw;
+    max-height: 90dvh;
+    z-index: 1;
+    backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.lightbox img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lightbox,
+.lightbox-img,
+.lightbox img {
+    cursor: url(/cursor_pointer.png) 8 4, auto;
 }
 
 /* daisyUI */

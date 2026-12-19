@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.14] - 2026-12-19
+
+### Added
+
+- Images can now be enlarged if they are larger than content width - @imaginarny
+
+### Changed
+
+- External links in docs now open in a new tab by default - @imaginarny
+
+### Fixed
+
+- Fixed minor visual flaws, such as nested elements with flush backgrounds or spacing - @imaginarny
+
 ## [1.5.13] - 2026-12-08
 
 ### Added
