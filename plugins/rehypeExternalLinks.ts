@@ -13,9 +13,7 @@ export const rehypeExternalLinks: RehypePlugin = ({ site }: Options) => {
                 node.tagName === "a"
                 && typeof href === "string"
                 && /^https?:\/\//i.test(href)
-                && !new URL(href).hostname.includes(
-                    new URL(site).hostname.split(".").pop()!,
-                )
+                && !new URL(href).hostname.includes(new URL(site).hostname)
             ) {
                 node.properties.target ??= "_blank";
                 node.properties.rel ??= ["noopener", "noreferrer"];
