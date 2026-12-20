@@ -59,7 +59,7 @@ h4,
 h5,
 h6 {
     &,
-    .drawer & {
+    :where(.drawer) & {
         --tw-prose-headings: var(--color-subheadings);
         color: var(--color-subheadings);
     }

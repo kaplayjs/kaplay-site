@@ -9,7 +9,7 @@ type Props = {
 const { url, title, image, description } = Astro.props;
 ---
 
-<article class="flex flex-col rounded-box bg-base-200 sm:flex-row not-prose my-4">
+<article class="flex flex-col rounded-box bg-base-200 sm:flex-row not-prose my-8">
     <figure class="relative aspect-video flex-none rounded-box sm:w-[260px] md:w-[200px] lg:w-[260px] overflow-hidden">
         <a href={url}>
             <img
@@ -21,9 +21,9 @@ const { url, title, image, description } = Astro.props;
     </figure>
     <div class="flex-auto p-6">
         <main class="flex flex-col flex-wrap">
-            <h1 class="text-xl font-semibold">
+            <h3 class="text-xl font-semibold text-white">
                 <a href={url} class="hover:underline">{title}</a>
-            </h1>
+            </h3>
         </main>
         <p class="mt-4">
             {description}
