@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.15] - 2026-12-24
+
+### Added
+
+- Updated Crew with many new sprites, Christmas related mostly.
+  Read more in the [Crew changelog](https://github.com/kaplayjs/crew/releases/tag/2.1.0). - @imaginarny
+
 ## [1.5.14] - 2026-12-19
 
 ### Added
