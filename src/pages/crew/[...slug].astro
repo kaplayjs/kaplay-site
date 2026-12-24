@@ -18,7 +18,7 @@ const { asset } = Astro.props;
 
 <Page
     meta={{
-        title: `KAPLAY Crew Wiki - ${asset}`,
+        title: `KAPLAY Crew - ${asset}`,
         description: assets[asset as keyof typeof assets].description,
         keywords: "kaplay, kaboom.js, kaplay.js, game, library, javascript, easy, simple, html5, html5 games",
         image: (assets?.[asset]?.kind == "Sprite" && assets[asset]?.outlined) || undefined,
