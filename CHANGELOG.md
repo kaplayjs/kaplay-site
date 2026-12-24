@@ -11,7 +11,7 @@ and this project adheres to
 ### Added
 
 - Updated Crew with many new sprites, Christmas related mostly.
-  Read more in the [Crew changelog](https://github.com/kaplayjs/crew/releases/tag/2.1.0). - @imaginarny
+  Read more in the [Crew changelog](https://github.com/kaplayjs/crew/releases/tag/2.2.0). - @imaginarny
 
 ## [1.5.14] - 2026-12-19
 
